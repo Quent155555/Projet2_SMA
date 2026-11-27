@@ -1,0 +1,8 @@
+
+Le sujet est le jeu du tee shirt, reprendre la mm structure qu'avant une class joueur et une class jeu compose de manche (renommer rencontre) qui gere une interaction entre deux joueurs et la classe jeu lance les manches
+
+1ere etape une classe joueur qui a 3 attributs un nom, une couleur ainsi qu'un dictionnaire qui pour clé possède les couleurs et pour valeurs les points respectifs de ces couleurs
+une classe rencontre qui joue un 1v1 et qui modifie les scores avec un print qui ressemble et un main qui joue:
+    Rencontre id :  0 , scores : joueur  Zero Two  :  3  et joueur  Quentin  :  3
+
+choix couleur choisi une couleur selon le score le plus haut et si egalité en prend un au hasard avce 50% de chances pour chaque
