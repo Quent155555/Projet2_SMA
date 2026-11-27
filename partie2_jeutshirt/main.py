@@ -6,7 +6,7 @@ j1 = Personne("Zero Two")
 j2 = Personne("Quentin")
 
 joueurs = [j1,j2]
-for i in range(98):
+for i in range(998):
     j = Personne(i)
     joueurs.append(j)
 

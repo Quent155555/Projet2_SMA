@@ -6,3 +6,13 @@ une classe rencontre qui joue un 1v1 et qui modifie les scores avec un print qui
     Rencontre id :  0 , scores : joueur  Zero Two  :  3  et joueur  Quentin  :  3
 
 choix couleur choisi une couleur selon le score le plus haut et si egalité en prend un au hasard avce 50% de chances pour chaque
+
+Nouvelle implémetation du jeu finit, comme précédemment on a 1 classe jeu, une classe manche et une classe partie qui correspondent respectivement à une classe globale qui gère la partie et qui lance les manches, une manche correspond donc à l'organisation des duels qui sont des rencontres.
+la stratégie du choix de couleur repose sur le nombre max du score
+
+après plusieurs lancer, on remarque que si la répartition des points est trop différentes ex 5 et -1, il y a un risque de boucler car si des joueurs semblables s'affrontent ils risquent de se conforter dans leurs choix et se monter la tête, il faut donc que la diminution et l'augmentation soit assez proche, on remarque aussi que le nombre de joueurs ne semblent pas trop impacter le nombres de manches requises pour atteindre le but
+
+Par exemple avec la seed 9876543210, pour 100 joueurs on met 16 étapes et pour 1000 joueurs on met : 39 étapes, pour 10000 joueurs 35 étapes et pour 100 000 42 étapes
+
+
+MM seed mais logique different, au lieu de faire 0 ou 1 dans le randint de personne.choix_couleur(), je fais randint(0,99) et si < 50 alors rouge sinon bleu

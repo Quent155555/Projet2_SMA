@@ -70,4 +70,4 @@ class Jeu :
             self.id_rencontre += math.floor(n/2)
             if self.fin_jeu() == True :
                 self.finit = True
-                print("Le jeu est finit, la couleur est : ", self.joueurs[0].couleur ,"en ", indice, " étapes")
+                print("Le jeu est finit, la couleur est : ", self.joueurs[0].couleur ,"en ", indice, " étapes, nbjoueurs = ", n)

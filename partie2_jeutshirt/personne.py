@@ -13,8 +13,8 @@ class Personne :
         elif self.score["Rouge"] < self.score["Bleu"] :
             self.couleur = "Bleu"
         else :
-            piece = R.randint(0,1)
-            if piece == 1 :
+            piece = R.randint(0,99)
+            if piece < 50 :
                 self.couleur = "Rouge"
             else :
                 self.couleur = "Bleu"
