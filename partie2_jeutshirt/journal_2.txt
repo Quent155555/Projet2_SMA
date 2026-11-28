@@ -13,6 +13,22 @@ la stratégie du choix de couleur repose sur le nombre max du score
 après plusieurs lancer, on remarque que si la répartition des points est trop différentes ex 5 et -1, il y a un risque de boucler car si des joueurs semblables s'affrontent ils risquent de se conforter dans leurs choix et se monter la tête, il faut donc que la diminution et l'augmentation soit assez proche, on remarque aussi que le nombre de joueurs ne semblent pas trop impacter le nombres de manches requises pour atteindre le but
 
 Par exemple avec la seed 9876543210, pour 100 joueurs on met 16 étapes et pour 1000 joueurs on met : 39 étapes, pour 10000 joueurs 35 étapes et pour 100 000 42 étapes
-
+(je sais plus c quoi l'augmentation/diminution des scores)
 
 MM seed mais logique different, au lieu de faire 0 ou 1 dans le randint de personne.choix_couleur(), je fais randint(0,99) et si < 50 alors rouge sinon bleu
+
+La seed est gérer lors de la commande de lancement
+
+Next step ajout d'un argument pour le nombre de joueur lors du lancement du programme
+
+Dans l'implémentation actuel, si il n'y a que deux joueurs, tout repose sur l'aléatoire, car si il ne choisissent pas la mm couleur, alors leurs scores sur cette couleur -12, donc ils prennent l'autre -12 sur les deux puis re-aléatoire etc
+
+Ajout d'un nombre de manches max à 500
+
+La règle instaurer depuis le début est la règle de "Plus forte récompense cumulée", essaie de la règle majorité simple donc si couleur Bleu alors Score["Bleu"] += 1
+
+Pour faire cette implémentation, il faut rajouter un attribut à la partie pour savoir quelle politique/règle doit être appliquée
+    0 = majorite simple, 1 = Plus forte récompense cumulée
+Avec seed 9876543210 et +10, -12
+    Pour 1 : Le jeu est finit, la couleur est :  Bleu en  14  manches, nbjoueurs =  100
+    Pour 0 : Le jeu est finit, la couleur est :  Bleu en  17  manches, nbjoueurs =  100

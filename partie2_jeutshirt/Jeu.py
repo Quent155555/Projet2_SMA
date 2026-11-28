@@ -9,14 +9,23 @@ class Rencontre :
         self.p1 = joueur1
         self.p2 = joueur2
 
-    def jouer_rencontre(self):
-        if self.p1.couleur == self.p2.couleur :
-            self.p1.score[self.p1.couleur] += 10
-            self.p2.score[self.p2.couleur] += 10
-        else :
-            self.p1.score[self.p1.couleur] -= 12
-            self.p2.score[self.p2.couleur] -= 12
-        print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+    def jouer_rencontre(self, politique):
+        #Politique du score si mm couleur alors le score de cette couleur augmente, sinon le score de la couleur diminue
+        if politique == 1 :
+            if self.p1.couleur == self.p2.couleur :
+                self.p1.score[self.p1.couleur] += 10
+                self.p2.score[self.p2.couleur] += 10
+            else :
+                self.p1.score[self.p1.couleur] -= 12
+                self.p2.score[self.p2.couleur] -= 12
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+       
+        #Politique de la majorité simple, on augmente le score de la couleur de l'adversaire 
+        elif politique == 0: 
+            self.p1.score[self.p2.couleur] += 1
+            self.p2.score[self.p1.couleur] += 1
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+
 
 class Manche :
     def __init__(self, id, joueurs, R):
@@ -24,7 +33,7 @@ class Manche :
         self.joueurs = joueurs[:]
         self.R = R
 
-    def jouer_manche(self, id_rencontre):
+    def jouer_manche(self, id_rencontre, politique):
         index = id_rencontre + 1
         n = len(self.joueurs)
         print("################# Manche n° ", self.id,  "#################")
@@ -43,17 +52,17 @@ class Manche :
             joueur2.choix_couleur()
 
             vs = Rencontre(index, joueur1, joueur2)
-            vs.jouer_rencontre()
+            vs.jouer_rencontre(politique)
 
             index = index + 1
 
 class Jeu :
-    def __init__(self, joueurs, R):
+    def __init__(self, joueurs, politique, R):
         self.joueurs = joueurs[:]
         self.finit = False
         self.id_rencontre = 0
         self.R = R
-
+        self.politique = politique
     
     def fin_jeu(self) :
         n = len(self.joueurs)
@@ -67,9 +76,12 @@ class Jeu :
         n = len(self.joueurs)
         while not self.finit :
             manche_i = Manche(indice, self.joueurs, self.R)
-            manche_i.jouer_manche(self.id_rencontre)
+            manche_i.jouer_manche(self.id_rencontre, self.politique)
             indice = indice + 1
             self.id_rencontre += math.floor(n/2)
             if self.fin_jeu() == True :
                 self.finit = True
-                print("Le jeu est finit, la couleur est : ", self.joueurs[0].couleur ,"en ", indice, " étapes, nbjoueurs = ", n)
+                print("Le jeu est finit, la couleur est : ", self.joueurs[0].couleur ,"en ", indice, " manches, nbjoueurs = ", n)
+            if indice > 499 :
+                self.finit = True
+                print("Nombre de tour max atteint, pas de gagnant")
