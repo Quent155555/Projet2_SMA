@@ -1,6 +1,6 @@
 import random
 import math
-R = random.Random(9876543210)
+R = random.Random()
 
 
 class Rencontre :
@@ -19,20 +19,21 @@ class Rencontre :
         print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
 
 class Manche :
-    def __init__(self, id, joueurs):
+    def __init__(self, id, joueurs, R):
         self.id = id
         self.joueurs = joueurs[:]
+        self.R = R
 
     def jouer_manche(self, id_rencontre):
         index = id_rencontre + 1
         n = len(self.joueurs)
         print("################# Manche n° ", self.id,  "#################")
         while n != 0 and n != 1:
-            nb_j1 = R.randint(0, n-1)
+            nb_j1 = self.R.randint(0, n-1)
             #print(nb_j1)
             joueur1 = self.joueurs.pop(nb_j1)
 
-            nb_j2 = R.randint(0, n-2)
+            nb_j2 = self.R.randint(0, n-2)
             #print(nb_j2)
             joueur2 = self.joueurs.pop(nb_j2)
 
@@ -47,15 +48,16 @@ class Manche :
             index = index + 1
 
 class Jeu :
-    def __init__(self, joueurs):
+    def __init__(self, joueurs, R):
         self.joueurs = joueurs[:]
         self.finit = False
         self.id_rencontre = 0
+        self.R = R
 
     
     def fin_jeu(self) :
         n = len(self.joueurs)
-        for i in range(0, n, 2) :
+        for i in range(0, n-1, 1) :
             if self.joueurs[i].couleur != self.joueurs[i+1].couleur :
                 return False
         return True
@@ -64,7 +66,7 @@ class Jeu :
         indice = 0
         n = len(self.joueurs)
         while not self.finit :
-            manche_i = Manche(indice, self.joueurs)
+            manche_i = Manche(indice, self.joueurs, self.R)
             manche_i.jouer_manche(self.id_rencontre)
             indice = indice + 1
             self.id_rencontre += math.floor(n/2)
