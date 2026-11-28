@@ -1,5 +1,6 @@
 from Manche import *
 from Joueur import *
+import random
 
 MATRICE_COURS = [[(3,3), (0,5)], [(5,0), (2,2)]]
 MATRCIE_CERF = [[(4,4), (0,3)], [(3,0), (1,1)]]
@@ -92,6 +93,11 @@ def tournoi_selection(matrice, nb_generation_max, mutation, pop2):
 ###################                     MAIN                 #########################
 def main():
 
+    saisie = input("Seed (int), vide pour aléatoire\n")
+    seed = int(saisie) if saisie.strip() else random.randrange(2**32)
+    R.seed(seed)
+    print("Seed utilisée :", seed)
+
     matrice_choix = False
     while not matrice_choix :
         mat = input("Quelle matrice utiliser ? c ou p (h pour voir les matrices)\n")
@@ -119,6 +125,7 @@ def main():
             case _ :
                 double = False
         tournoi = input("Quel tournoi lancer ? (h pour voir les tournoi)\n")
+        R.seed(seed)
         match tournoi :
             case "h" :
                 print("1 : le tournoi classique avec les 5 strats du cours")

@@ -1,7 +1,7 @@
 #Strat : 
 #0 = Coop et 1 = D
 import random
-R = random.Random(123456789)
+R = random.Random()
 class Joueur :
 
     def __init__(self, nom ,strat):

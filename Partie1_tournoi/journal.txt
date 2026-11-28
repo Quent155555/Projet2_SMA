@@ -123,3 +123,40 @@ Je pense que cette nouvelle matrice encourage grandement la coopération en la r
 ALL-C gagne donc mon hypothèse est donc plus ou moins valider car TFT fais égalité avec ALL-C
 
 La gestion du main a été complétement revu afin de simplifier l'usage, il pourrait être encore améliorer, notamment en permettant de de choisir quelles stratégies mettre dans le tournoi, le nombre de joueur peut-être pour plus tard
+
+On remarque que le tournoi avec les 5 stratégies du cours et la récompense cerf, on obtient : (seed 123456789)
+    Resume score :
+    joueur :  ZeroTwo , strat : TFT score :  5645
+    joueur :  Quentin , strat : JOSS score :  5258
+    joueur :  Lucas , strat : TESTER score :  5447
+    joueur :  Yassine , strat : RANDOM score :  6326
+    joueur :  ds1 , strat : ALL-D score :  5028
+    Classement :
+    1   RANDOM : 6326
+    2   TFT : 5645
+    3   TESTER : 5447
+    4   JOSS : 5258
+    5   ALL-D : 5028
+RANDOM gagne ce qui paraît troublant
+même avec plus de stratégies, RANDOM se classe très haut :(seed 123456789) tournoi = 3
+
+    Resume score :
+    joueur :  ZeroTwo , strat : TFT score :  14660
+    joueur :  Quentin , strat : JOSS score :  14241
+    joueur :  Lucas , strat : TESTER score :  14568
+    joueur :  Yassine , strat : RANDOM score :  14425
+    joueur :  ds1 , strat : ALL-D score :  14026
+    joueur :  Jester , strat : FARCEUR score :  12975
+    joueur :  Superstition , strat : PATTERN score :  14372
+    joueur :  ds2 , strat : ALL-D2 score :  14040
+    joueur :  pigeon , strat : ALL-C score :  15544
+    Classement :
+    1   ALL-C : 15544
+    2   TFT : 14660
+    3   TESTER : 14568
+    4   RANDOM : 14425
+    5   PATTERN : 14372
+    6   JOSS : 14241
+    7   ALL-D2 : 14040
+    8   ALL-D : 14026
+    9   FARCEUR : 12975
