@@ -95,8 +95,53 @@ class Rencontre :
                 self.p1.historique.append(self.p2.score.copy())
                 self.p2.historique.append(self.p1.score.copy())
             print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
-       
-        
+
+        elif politique == 6 :
+            if self.p1.couleur == self.p2.couleur :
+                couleur = self.p1.couleur
+                if self.p1.couleur_prefere == couleur :
+                    self.p1.score[couleur] += 3
+                else :
+                    self.p1.score[couleur] += 2
+                if self.p2.couleur_prefere == couleur :
+                    self.p2.score[couleur] += 3
+                else :
+                    self.p2.score[couleur] += 2
+            self.p1.historique.append(self.p2.score.copy())
+            self.p2.historique.append(self.p1.score.copy())
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+
+       # Politique 7 : Addition des historiques sur succès
+        elif politique == 7:
+            if self.p1.couleur == self.p2.couleur:
+
+                for couleur in ["Rouge", "Bleu"]:
+                    score1 = sum(h[couleur] for h in self.p1.historique)
+                    score2 = sum(h[couleur] for h in self.p2.historique)
+
+                    total = score1 + score2
+
+                    self.p1.score[couleur] = total
+                    self.p2.score[couleur] = total
+
+            self.p1.historique.append(self.p2.score.copy())
+            self.p2.historique.append(self.p1.score.copy())
+
+            print("Rencontre id :", self.id,
+                ", couleurs : joueur", self.p1.nom, ":", self.p1.couleur,
+                "et joueur", self.p2.nom, ":", self.p2.couleur)
+
+
+        elif politique == 8 :
+            if self.p1.couleur == self.p2.couleur :
+                self.p1.score[self.p1.couleur] += 10
+                self.p2.score[self.p2.couleur] += 10
+            else :
+                self.p1.score[self.p1.couleur] -= 12
+                self.p2.score[self.p2.couleur] -= 12
+            self.p1.historique.append(self.p2.score.copy())
+            self.p2.historique.append(self.p1.score.copy())
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
 
 
 

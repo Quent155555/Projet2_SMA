@@ -1,3 +1,23 @@
+Protocole :
+taille de population variable
+nb de tour max = 1000
+On peut activer ou non l'oubli
+La seed utiliser est : 9876543210 (a passer en param)
+6 stratégie différente :
+    0 = majorité simple, on compte le nombre de couleur qu'on a croisé
+    1 = si mm couleur alors augmentation du score de la couleur +10 pour les deux, sinon -12
+    2 = addition du score sur succés (marchent pas pour un nombre de joueurs > 9)
+    3 = addition du score sur succés + punition si pas mm couleur (marche pas pour un nombre de joueur > 20)
+    4 = majorité simple + historique
+    5 = fusion des scores des deux joueurs uniquement sur la couleur commune en cas de succès + historique
+    6 = majorité pondérée par préférence individuelle + historique
+    7 = fusion des historiques sur succès (marche pas pour > 10)
+    8 = fusion de 4 et 1
+
+Pour exécuter :
+python main.py <nb joueur> <stratégie> <oubli = 0 ou 1> <seed : optionnel>
+
+
 
 Le sujet est le jeu du tee shirt, reprendre la mm structure qu'avant une class joueur et une class jeu compose de manche (renommer rencontre) qui gere une interaction entre deux joueurs et la classe jeu lance les manches
 
@@ -97,4 +117,62 @@ En testant les deux on se rend compte que la 1ere se comporte sensiblement comme
 On en déduit que la communication à chaque étape est le facteur le plus important
 
 Modification du jeu :
+Pour les modifications on va modifier la mémoire des agents, donc l'historique et le score auront 5% de chance de se réinitialiser à chaque rencontre et on va introduire une couleur préférée, quand des joueurs auront la bonne couleur mais qu'elle ne correspond pas à leur couleur préféré, alors ils augmenteront le score 2 au lieu de 3
+Modification devrait augmenter le nombre de manche mais ne devrait pas empêcher de réussir, juste ralentir le jeu (comme dans la vraie vie)
+Avec oubli : stratégie = 4, seed = 9876543210
+Le jeu est finit, la couleur est :  Rouge en  30  manches, nbjoueurs =  100
+Sans oubli :
+Le jeu est finit, la couleur est :  Bleu en  13  manches, nbjoueurs =  100
 
+Peut-être diminuer à 0.5% :
+Le jeu est finit, la couleur est :  Bleu en  17  manches, nbjoueurs =  100
+Donc 3 manches de plus
+
+La modification des scores selon la préférence des joueurs ne devrait pas être bloquant si elle n'est pas trop prononcée (genre +2 et +3 devrait être bon), mais ptetre que +10 et +1 pourrait être bloquant
+Les modifications ne modifies pas les scores lors d'un désaccord, mais grâce à l'utilisation de l'historique, on parvient à trouver une solution, juste avec le score je ne pense pas que ce serait suffidant, il y a donc une communication à chaque manche
+Sans on ne trouve pas de solution, pour en trouver faudrait diminuer le score lors d'un désaccord
+
+Ajout s'une stratégir qui permet de fusionner les historique lors d'une vitcoire ce qui ressemble le plus à une communication, à mon avis mm resultat que le 2
+c un peu que le 2 :
+Le jeu est finit, la couleur est :  Bleu en  288  manches, nbjoueurs =  10
+Pour plud elle ne marche pas
+
+Conclusion :
+
+Politique 0 : python main.py 100 0 0 9876543210
+    
+    Le jeu est finit, la couleur est :  Rouge en  32  manches, nbjoueurs =  100
+
+Politique 1 : python main.py 100 1 0 9876543210
+
+    Le jeu est finit, la couleur est :  Bleu en  33  manches, nbjoueurs =  100
+
+politique 2 : python main.py 100 2 0 9876543210
+
+    X
+
+politique 3 : python main.py 100 3 0 9876543210
+
+    X
+
+Politique 4 : python main.py 100 4 0 9876543210
+
+    Le jeu est finit, la couleur est :  Rouge en  12  manches, nbjoueurs =  100
+
+politique 5 : python main.py 100 5 0 9876543210
+
+    X
+
+politique 6 : python main.py 100 6 0 9876543210
+
+    Le jeu est finit, la couleur est :  Rouge en  28  manches, nbjoueurs =  100
+
+politique 7 : python main.py 100 7 0 9876543210
+
+    X
+
+politique 8 : python main.py 100 8 0 9876543210
+    
+    Le jeu est finit, la couleur est :  Rouge en  24  manches, nbjoueurs =  100
+
+Meilleur = stratégie 4
