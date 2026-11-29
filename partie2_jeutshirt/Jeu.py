@@ -26,6 +26,60 @@ class Rencontre :
             self.p2.score[self.p1.couleur] += 1
             print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
 
+        #Politique Communication sur succès
+        elif politique == 2 :
+            #MM couleur donc les scores augmentent
+            if self.p1.couleur == self.p2.couleur:
+                couleur = self.p1.couleur
+                self.p1.score[couleur] += 1
+                self.p2.score[couleur] += 1
+                score1 = self.p1.score[couleur]
+                score2 = self.p2.score[couleur]
+                self.p1.score[couleur] = score1 + score2
+                self.p2.score[couleur] = score1 + score2
+                if self.p1.couleur == "Rouge" :
+                    score1bis = self.p1.score["Bleu"]
+                    score2bis = self.p2.score["Bleu"]
+                    self.p1.score["Bleu"] = score1bis + score2bis
+                    self.p2.score["Bleu"] = score1bis + score2bis
+                else :
+                    score1bis = self.p1.score["Rouge"]
+                    score2bis = self.p2.score["Rouge"]
+                    self.p1.score["Rouge"] = score1bis + score2bis
+                    self.p2.score["Rouge"] = score1bis + score2bis
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+
+        #Politique Communication sur succès+ punition
+        elif politique == 3 :
+            #MM couleur donc les scores augmentent
+            if self.p1.couleur == self.p2.couleur:
+                couleur = self.p1.couleur
+                self.p1.score[couleur] += 1
+                self.p2.score[couleur] += 1
+                score1 = self.p1.score[couleur]
+                score2 = self.p2.score[couleur]
+                self.p1.score[couleur] = score1 + score2
+                self.p2.score[couleur] = score1 + score2
+                if self.p1.couleur == "Rouge" :
+                    score1bis = self.p1.score["Bleu"]
+                    score2bis = self.p2.score["Bleu"]
+                    self.p1.score["Bleu"] = score1bis + score2bis
+                    self.p2.score["Bleu"] = score1bis + score2bis
+                else :
+                    score1bis = self.p1.score["Rouge"]
+                    score2bis = self.p2.score["Rouge"]
+                    self.p1.score["Rouge"] = score1bis + score2bis
+                    self.p2.score["Rouge"] = score1bis + score2bis
+            else :
+                self.p1.score[self.p1.couleur] -= 1
+                self.p2.score[self.p2.couleur] -= 1
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+        
+        
+        
+
+
+
 
 class Manche :
     def __init__(self, id, joueurs, R):
@@ -82,6 +136,6 @@ class Jeu :
             if self.fin_jeu() == True :
                 self.finit = True
                 print("Le jeu est finit, la couleur est : ", self.joueurs[0].couleur ,"en ", indice, " manches, nbjoueurs = ", n)
-            if indice > 499 :
+            if indice > 999 :
                 self.finit = True
                 print("Nombre de tour max atteint, pas de gagnant")
