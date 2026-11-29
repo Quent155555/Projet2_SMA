@@ -86,4 +86,15 @@ En ajoutant une idée de punition, -1 si la couleur a pas marché on obtient :
 Le jeu est finit, la couleur est :  Rouge en  8  manches, nbjoueurs =  20
 -> en fait ca marche pas pour nbjoueurs > 20, on a donc augmenté de 1 le nb de joueur avec qui cette stratégie marche
 
-Pour que cette stratégie marche, il faudrait créer un historique pour chaque joueur, car sinon ils se transmettent des informations dont ils sont déjà au courant, pas sûr que ça change grand chose mais bon essayons
+Pour que cette stratégie marche, il faudrait créer un historique pour chaque joueur, car sinon ils se transmettent des informations dont ils sont déjà au courant, pas sûr que ça change grand chose, l'idée serait de regarder l'historique et choisir sa couleur selon le plus grand compteur entre l'historique et le score de chaque joueur, à chaque rencontre, l'historique est aggrandit, c'est une autre stratégie donc car pas de communication
+Dans cette stratégies, le score est considéré comme un compteur
+
+Deux nouvelles stratégies ont donc été nouvellement implémentée et qui font usage de l'historique :
+-une qui utilise le score comme un compteur sur les couleurs et un échange à chaque rencontre, le choix de la couleur se fait sur le max présent dans l'historique, pas d'augmentation du score
+-la deuxième qui est donc celle décrite avant qui est une modif de Politique Communication sur succès
+
+En testant les deux on se rend compte que la 1ere se comporte sensiblement comme la majorité simple et la deuxieme comme Politique Communication sur succès
+On en déduit que la communication à chaque étape est le facteur le plus important
+
+Modification du jeu :
+

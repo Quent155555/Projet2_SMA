@@ -23,12 +23,12 @@ def main() :
 
     R.seed(seed)
 
-    j1 = Personne("Zero Two", R)
-    j2 = Personne("Quentin", R)
+    j1 = Personne("Zero Two", R, politique)
+    j2 = Personne("Quentin", R, politique)
 
     joueurs = [j1,j2]
     for i in range(nb):
-        j = Personne(i, R)
+        j = Personne(i, R, politique)
         joueurs.append(j)
 
     jeu = Jeu(joueurs, politique, R)

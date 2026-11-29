@@ -74,8 +74,28 @@ class Rencontre :
                 self.p1.score[self.p1.couleur] -= 1
                 self.p2.score[self.p2.couleur] -= 1
             print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
-        
-        
+
+        elif politique == 4 :
+            self.p1.score[self.p2.couleur] += 1
+            self.p2.score[self.p1.couleur] += 1
+            self.p1.historique.append(self.p2.score.copy())
+            self.p2.historique.append(self.p1.score.copy())
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+
+
+        elif politique == 5 :
+            if self.p1.couleur == self.p2.couleur:
+                couleur = self.p1.couleur
+                self.p1.score[self.p2.couleur] += 1
+                self.p2.score[self.p1.couleur] += 1
+                score1 = self.p1.score[couleur]
+                score2 = self.p2.score[couleur]
+                self.p1.score[couleur] = score1 + score2
+                self.p2.score[couleur] = score1 + score2
+                self.p1.historique.append(self.p2.score.copy())
+                self.p2.historique.append(self.p1.score.copy())
+            print("Rencontre id : ", self.id ,", couleurs : joueur ", self.p1.nom, " : ", self.p1.couleur, " et joueur ", self.p2.nom, " : ", self.p2.couleur)
+       
         
 
 
