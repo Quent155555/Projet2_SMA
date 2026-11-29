@@ -8,7 +8,11 @@ python main.py
 # Partie 2
 
 Pour exécuter le programme :
+python .\partie2_jeutshirt\main.py <nb_joueur> <stratégie> <oubli : 0 ou 1> <seed = optionnelle>
 
+ou
+
+cd partie2_jeutshirt
 python main.py <nb_joueur> <stratégie> <oubli : 0 ou 1> <seed = optionnelle>
 
 Pour la dernière partie du tableau de bord :
